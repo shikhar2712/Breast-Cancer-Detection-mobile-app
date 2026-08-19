@@ -1,0 +1,218 @@
+.bmf {
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-4) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.bmf:last-child { border-bottom: none; padding-bottom: var(--sp-2); }
+.bmf:first-child { padding-top: var(--sp-1); }
+
+.bmf__top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+.bmf__name {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.94rem;
+  font-weight: 620;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+
+.bmf__unit {
+  font-size: 0.7rem;
+  font-weight: 520;
+  color: var(--ink-3);
+  letter-spacing: 0;
+}
+
+.bmf__fullname {
+  margin-top: 1px;
+  font-size: 0.73rem;
+  line-height: 1.35;
+  color: var(--ink-3);
+}
+
+/* --- Readout ------------------------------------------------------------- */
+
+.bmf__readout {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  background: var(--surface-inset);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.bmf__step {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 38px;
+  color: var(--ink-3);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.bmf__step:hover:not(:disabled) { background: var(--surface-3); color: var(--ink); }
+.bmf__step:active:not(:disabled) { background: var(--border); }
+.bmf__step:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.bmf__value {
+  width: 4.6ch;
+  height: 38px;
+  /* 16px keeps iOS Safari from zooming when the readout takes focus. */
+  font-size: 16px;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--ink);
+  background: none;
+  border: none;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  outline: none;
+}
+
+.bmf__value:focus {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--brand-ring);
+}
+
+/* --- Track --------------------------------------------------------------- */
+
+.bmf__track {
+  position: relative;
+  height: 26px;
+  display: flex;
+  align-items: center;
+}
+
+/* The model-sensitivity strip: which grade wins across this marker's range. */
+.bmf__bands {
+  position: absolute;
+  inset: 0 0 auto;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 22px;
+  border-radius: var(--r-full);
+  overflow: hidden;
+  background: var(--surface-inset);
+}
+
+.bmf__band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--tone);
+  opacity: 0.48;
+  transition: opacity var(--dur) var(--ease);
+}
+
+:root[data-theme='dark'] .bmf__band { opacity: 0.42; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .bmf__band { opacity: 0.42; }
+}
+
+/* Marks how far along the track the current value sits, without tinting the
+   grade colours underneath it. */
+.bmf__fill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  height: 22px;
+  border-radius: var(--r-full) 0 0 var(--r-full);
+  box-shadow: inset 0 0 0 100px rgba(11, 23, 25, 0.08);
+  pointer-events: none;
+}
+
+:root[data-theme='dark'] .bmf__fill {
+  box-shadow: inset 0 0 0 100px rgba(0, 0, 0, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .bmf__fill {
+    box-shadow: inset 0 0 0 100px rgba(0, 0, 0, 0.22);
+  }
+}
+
+/* The real input sits on top, invisible, so the control stays keyboard- and
+   screen-reader-native while the visuals are fully custom. */
+.bmf__range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  background: none;
+}
+
+.bmf__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 30px;
+  height: 30px;
+}
+
+.bmf__range::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+}
+
+.bmf__thumb {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r-full);
+  background: var(--surface);
+  border: 2.5px solid var(--brand);
+  box-shadow: var(--shadow-md);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: box-shadow var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.bmf__range:focus-visible ~ .bmf__thumb {
+  box-shadow: 0 0 0 4px var(--brand-ring), var(--shadow-md);
+}
+
+.bmf__range:active ~ .bmf__thumb {
+  transform: translate(-50%, -50%) scale(1.14);
+}
+
+/* --- Ticks --------------------------------------------------------------- */
+
+.bmf__ticks {
+  position: relative;
+  height: 14px;
+  margin-top: 5px;
+}
+
+.bmf__tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 0.66rem;
+  font-weight: 520;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+/* Keep the outermost labels inside the card. */
+.bmf__tick:first-child { transform: none; }
+.bmf__tick:last-child { transform: translateX(-100%); }

@@ -1,0 +1,83 @@
+.gate {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-5);
+  padding-top: max(var(--sp-5), env(safe-area-inset-top));
+  padding-bottom: max(var(--sp-5), env(safe-area-inset-bottom));
+  background:
+    radial-gradient(120% 80% at 50% 0%, var(--brand-soft) 0%, transparent 60%),
+    var(--bg);
+  overflow-y: auto;
+}
+
+.gate__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  width: 100%;
+  max-width: 380px;
+  padding: var(--sp-5);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+}
+
+.gate__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.gate__title {
+  font-size: 1.16rem;
+  font-weight: 680;
+  letter-spacing: -0.026em;
+}
+
+.gate__sub {
+  font-size: 0.73rem;
+  color: var(--ink-3);
+  line-height: 1.35;
+}
+
+.gate__points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.gate__point {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+}
+
+.gate__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-sm);
+  background: var(--brand-soft);
+  color: var(--brand-soft-ink);
+}
+
+.gate__point > span:last-child {
+  font-size: 0.78rem;
+  line-height: 1.52;
+  color: var(--ink-2);
+}
+
+.gate__point strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 620;
+  color: var(--ink);
+  margin-bottom: 1px;
+}

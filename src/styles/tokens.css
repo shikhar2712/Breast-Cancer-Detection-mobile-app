@@ -1,0 +1,251 @@
+/* ---------------------------------------------------------------------------
+   Design tokens.
+
+   One palette, defined light-first on :root, then remapped for dark. Every
+   colour the app uses resolves through a token so the two themes can never
+   drift apart. `[data-theme]` on <html> lets the user override the system
+   preference; the media query handles "follow system".
+   --------------------------------------------------------------------------- */
+
+:root {
+  /* Surfaces, from furthest back to closest to the reader. */
+  --bg: #eef2f3;
+  --bg-tint: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f7fafa;
+  --surface-3: #eef3f4;
+  --surface-inset: #e8eef0;
+
+  /* Lines. */
+  --border: #dfe7e9;
+  --border-strong: #c8d5d8;
+
+  /* Text, from most to least emphasis. */
+  --ink: #0b1719;
+  --ink-2: #48595e;
+  --ink-3: #5f6e74;
+  --ink-on-brand: #ffffff;
+
+  /* Brand: a deep clinical teal. */
+  --brand: #0d5f6e;
+  /* Fill colour for solid buttons, kept separate from --brand so the dark theme
+     can use a calmer teal for large filled areas while --brand stays bright
+     enough to read as link and icon colour on a dark background. */
+  --brand-solid: #0d5f6e;
+  --brand-solid-hover: #0a4d59;
+  --brand-hover: #0a4d59;
+  --brand-soft: #e3f0f2;
+  --brand-soft-ink: #094652;
+  --brand-ring: rgba(13, 95, 110, 0.22);
+
+  /* Accent, used sparingly — the identity mark and a few highlights. */
+  --accent: #b54768;
+  --accent-soft: #fbe9ee;
+
+  /* Severity ramp, shared by badges, gauges and charts.
+     Each tone has three roles: `-soft` tints a background, the bare name fills a
+     bar or arc, and `-text` sets type. They are separate because a fill only has
+     to clear 3:1 against what surrounds it while text has to clear 4.5:1 — the
+     mid-ramp ambers and oranges cannot do both at a single lightness. */
+  --tone-clear: #0f9b73;
+  --tone-clear-text: #0c7c5c;
+  --tone-clear-soft: #e2f5ee;
+  --tone-low: #3182ce;
+  --tone-low-text: #2a6faf;
+  --tone-low-soft: #e6f0fb;
+  --tone-moderate: #c98a10;
+  --tone-moderate-text: #93650c;
+  --tone-moderate-soft: #fdf3dd;
+  --tone-high: #d6702a;
+  --tone-high-text: #a95821;
+  --tone-high-soft: #fdeee2;
+  --tone-severe: #c93b52;
+  --tone-severe-text: #c1394f;
+  --tone-severe-soft: #fce8ea;
+
+  /* Feedback. */
+  --danger: #c1394f;
+  --danger-soft: #fce8ea;
+
+  /* Elevation. Tuned to stay soft — heavy shadows read as cheap. */
+  --shadow-sm: 0 1px 2px rgba(11, 23, 25, 0.05), 0 1px 1px rgba(11, 23, 25, 0.03);
+  --shadow-md: 0 4px 12px rgba(11, 23, 25, 0.07), 0 1px 3px rgba(11, 23, 25, 0.04);
+  --shadow-lg: 0 12px 32px rgba(11, 23, 25, 0.1), 0 2px 8px rgba(11, 23, 25, 0.05);
+  --shadow-brand: 0 6px 18px rgba(13, 95, 110, 0.24);
+
+  /* Geometry. */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --r-full: 999px;
+
+  /* Rhythm. */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 40px;
+  --sp-9: 56px;
+
+  /* Type. */
+  --font: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-num: var(--font);
+
+  /* Motion. A single easing curve keeps transitions feeling related. */
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 140ms;
+  --dur: 240ms;
+  --dur-slow: 420ms;
+
+  /* Layout. The app column never exceeds a comfortable phone width. */
+  --app-max: 480px;
+  --tabbar-h: 62px;
+  --header-h: 56px;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #061417;
+  --bg-tint: #0a1d21;
+  --surface: #0d2429;
+  --surface-2: #112c32;
+  --surface-3: #16363d;
+  --surface-inset: #0a1f24;
+
+  --border: #1c3b43;
+  --border-strong: #2a5460;
+
+  --ink: #e8f2f3;
+  --ink-2: #a3bcc2;
+  --ink-3: #6d8990;
+  --ink-on-brand: #04191d;
+
+  --brand: #43b6c6;
+  --brand-solid: #3fa3b0;
+  --brand-solid-hover: #4ab6c4;
+  --brand-hover: #5ac9d8;
+  --brand-soft: #0f333b;
+  --brand-soft-ink: #8fd8e3;
+  --brand-ring: rgba(67, 182, 198, 0.3);
+
+  --accent: #ec7d9d;
+  --accent-soft: #3a1c26;
+
+  --tone-clear: #2fcb9b;
+  --tone-clear-text: #2fcb9b;
+  --tone-clear-soft: #0c3229;
+  --tone-low: #5fa9ef;
+  --tone-low-text: #5fa9ef;
+  --tone-low-soft: #102a40;
+  --tone-moderate: #e8b33c;
+  --tone-moderate-text: #e8b33c;
+  --tone-moderate-soft: #33280c;
+  --tone-high: #f2914d;
+  --tone-high-text: #f2914d;
+  --tone-high-soft: #38220f;
+  --tone-severe: #ef6a7e;
+  --tone-severe-text: #ef6a7e;
+  --tone-severe-soft: #3a1519;
+
+  --danger: #ef6a7e;
+  --danger-soft: #3a1519;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
+  --shadow-brand: 0 6px 18px rgba(0, 0, 0, 0.5);
+
+  color-scheme: dark;
+}
+
+/* Follow the OS when the user has not chosen explicitly. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #061417;
+    --bg-tint: #0a1d21;
+    --surface: #0d2429;
+    --surface-2: #112c32;
+    --surface-3: #16363d;
+    --surface-inset: #0a1f24;
+
+    --border: #1c3b43;
+    --border-strong: #2a5460;
+
+    --ink: #e8f2f3;
+    --ink-2: #a3bcc2;
+    --ink-3: #6d8990;
+    --ink-on-brand: #04191d;
+
+    --brand: #43b6c6;
+    --brand-solid: #3fa3b0;
+    --brand-solid-hover: #4ab6c4;
+    --brand-hover: #5ac9d8;
+    --brand-soft: #0f333b;
+    --brand-soft-ink: #8fd8e3;
+    --brand-ring: rgba(67, 182, 198, 0.3);
+
+    --accent: #ec7d9d;
+    --accent-soft: #3a1c26;
+
+    --tone-clear: #2fcb9b;
+    --tone-clear-text: #2fcb9b;
+    --tone-clear-soft: #0c3229;
+    --tone-low: #5fa9ef;
+    --tone-low-text: #5fa9ef;
+    --tone-low-soft: #102a40;
+    --tone-moderate: #e8b33c;
+    --tone-moderate-text: #e8b33c;
+    --tone-moderate-soft: #33280c;
+    --tone-high: #f2914d;
+    --tone-high-text: #f2914d;
+    --tone-high-soft: #38220f;
+    --tone-severe: #ef6a7e;
+    --tone-severe-text: #ef6a7e;
+    --tone-severe-soft: #3a1519;
+
+    --danger: #ef6a7e;
+    --danger-soft: #3a1519;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
+    --shadow-brand: 0 6px 18px rgba(0, 0, 0, 0.5);
+
+    color-scheme: dark;
+  }
+}
+
+/* Severity tone helper: set `data-tone` on any element and its subtree can read
+   --tone (fills), --tone-text (type) and --tone-soft (backgrounds). */
+[data-tone='clear'] {
+  --tone: var(--tone-clear);
+  --tone-text: var(--tone-clear-text);
+  --tone-soft: var(--tone-clear-soft);
+}
+[data-tone='low'] {
+  --tone: var(--tone-low);
+  --tone-text: var(--tone-low-text);
+  --tone-soft: var(--tone-low-soft);
+}
+[data-tone='moderate'] {
+  --tone: var(--tone-moderate);
+  --tone-text: var(--tone-moderate-text);
+  --tone-soft: var(--tone-moderate-soft);
+}
+[data-tone='high'] {
+  --tone: var(--tone-high);
+  --tone-text: var(--tone-high-text);
+  --tone-soft: var(--tone-high-soft);
+}
+[data-tone='severe'] {
+  --tone: var(--tone-severe);
+  --tone-text: var(--tone-severe-text);
+  --tone-soft: var(--tone-severe-soft);
+}

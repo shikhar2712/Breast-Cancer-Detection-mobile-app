@@ -1,0 +1,119 @@
+/* --- Workflow ------------------------------------------------------------ */
+
+.pipeline { display: flex; flex-direction: column; }
+
+.pipeline__step { display: flex; gap: var(--sp-3); }
+
+.pipeline__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 auto;
+  width: 30px;
+}
+
+.pipeline__node {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-full);
+  background: var(--brand-soft);
+  color: var(--brand-soft-ink);
+  flex: 0 0 auto;
+}
+
+.pipeline__line {
+  flex: 1 1 auto;
+  width: 1.5px;
+  min-height: 18px;
+  margin: 4px 0;
+  border-radius: 2px;
+  background: linear-gradient(var(--border-strong), var(--border));
+}
+
+.pipeline__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-bottom: var(--sp-4);
+}
+
+.pipeline__index {
+  font-size: 0.63rem;
+  font-weight: 640;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.pipeline__title {
+  font-size: 0.88rem;
+  font-weight: 620;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+
+.pipeline__text {
+  font-size: 0.79rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* --- Architecture -------------------------------------------------------- */
+
+.arch {
+  width: 100%;
+  height: auto;
+}
+
+.arch__caption {
+  font-size: 8.5px;
+  font-weight: 660;
+  letter-spacing: 0.9px;
+  fill: var(--ink-3);
+}
+
+.arch__wires path {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1.2;
+}
+
+.arch__node rect {
+  stroke-width: 1;
+}
+
+.arch__node text {
+  font-size: 11px;
+  font-weight: 580;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.arch__node--in rect {
+  fill: var(--surface-3);
+  stroke: var(--border);
+}
+
+.arch__node--in text { fill: var(--ink-2); }
+
+.arch__node--out rect {
+  fill: var(--tone-soft);
+  stroke: color-mix(in srgb, var(--tone) 34%, transparent);
+}
+
+.arch__node--out text { fill: var(--tone-text); }
+
+.arch__core rect {
+  fill: var(--brand-solid);
+}
+
+.arch__core text {
+  font-size: 8.6px;
+  font-weight: 620;
+  letter-spacing: 0.2px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--ink-on-brand);
+}

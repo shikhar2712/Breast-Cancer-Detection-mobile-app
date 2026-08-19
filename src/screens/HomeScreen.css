@@ -1,0 +1,118 @@
+/* --- Hero ---------------------------------------------------------------- */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5) var(--sp-5);
+  margin: 0 calc(-1 * var(--sp-5));
+  background:
+    radial-gradient(140% 100% at 0% 0%, var(--brand-soft) 0%, transparent 62%),
+    linear-gradient(var(--surface), var(--surface-2));
+  border-bottom: 1px solid var(--border);
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  padding: 4px 10px 4px 8px;
+  border-radius: var(--r-full);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 640;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.hero__title {
+  display: flex;
+  flex-direction: column;
+  font-size: 1.72rem;
+  font-weight: 680;
+  line-height: 1.14;
+  letter-spacing: -0.032em;
+}
+
+.hero__title-accent {
+  color: var(--brand);
+  font-weight: 620;
+}
+
+.hero__lede {
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--ink-2);
+}
+
+.hero__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* --- Highlights ---------------------------------------------------------- */
+
+.highlight__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  background: var(--brand-soft);
+  color: var(--brand-soft-ink);
+}
+
+.highlight__title {
+  font-size: 0.88rem;
+  font-weight: 620;
+  letter-spacing: -0.012em;
+  margin-bottom: 2px;
+}
+
+.highlight__body {
+  font-size: 0.79rem;
+  line-height: 1.52;
+  color: var(--ink-2);
+}
+
+/* --- Overview ------------------------------------------------------------ */
+
+.overview {
+  font-size: 0.83rem;
+  line-height: 1.66;
+  color: var(--ink-2);
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* --- Disclaimer ---------------------------------------------------------- */
+
+.disclaimer {
+  background: var(--tone-soft);
+  border-color: color-mix(in srgb, var(--tone) 26%, transparent);
+  box-shadow: none;
+}
+
+.disclaimer__icon {
+  flex: 0 0 auto;
+  color: var(--tone-text);
+  margin-top: 1px;
+}
+
+.disclaimer__text {
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.disclaimer__text strong {
+  color: var(--ink);
+  font-weight: 620;
+}
+
+.listrow__chev { color: var(--ink-3); flex: 0 0 auto; }

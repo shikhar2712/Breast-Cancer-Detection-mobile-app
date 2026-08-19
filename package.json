@@ -1,0 +1,48 @@
+{
+  "name": "breastcare-ai",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "BreastCare AI — offline-first mobile app for AI-assisted multi-grade breast cancer prognostication",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -b",
+    "check": "npm run typecheck && npm run test",
+    "icons": "node tools/make_icons.mjs",
+    "model:extract": "python3 tools/extract_model.py",
+    "cap:sync": "npm run build && cap sync",
+    "android": "npm run build && cap sync android && cap open android",
+    "ios": "npm run build && cap sync ios && cap open ios"
+  },
+  "dependencies": {
+    "framer-motion": "^11.15.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/ios": "^6.2.0",
+    "@fontsource-variable/inter": "^5.1.1",
+    "@types/node": "^26.2.0",
+    "@types/react": "^18.3.17",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "sharp": "^0.35.3",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vite-plugin-pwa": "^0.21.1",
+    "vitest": "^3.2.4"
+  },
+  "overrides": {
+    "tar": "^7.5.21"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

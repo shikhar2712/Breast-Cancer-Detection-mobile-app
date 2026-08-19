@@ -1,0 +1,99 @@
+.assess__intro { display: flex; flex-direction: column; gap: 6px; }
+
+.assess__note { text-align: center; }
+
+/* --- Live preview -------------------------------------------------------- */
+
+/* Pinned to the top of the scroller, directly under the app bar, rather than to
+   the bottom: a bottom-pinned panel covers the very sliders being dragged. */
+.preview {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid color-mix(in srgb, var(--tone) 30%, var(--border));
+  box-shadow: var(--shadow-md);
+  /* Sits in the gap the parent's row gap would otherwise leave above it, so the
+     pinned panel meets the app bar cleanly. */
+  scroll-margin-top: var(--sp-4);
+}
+
+.preview__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.preview__eyebrow {
+  font-size: 0.63rem;
+  font-weight: 660;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.preview__spark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.63rem;
+  font-weight: 580;
+  letter-spacing: 0.02em;
+  color: var(--tone-text);
+}
+
+.preview__body {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.preview__dot {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--r-full);
+  background: var(--tone);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone) 18%, transparent);
+}
+
+.preview__grade {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 640;
+  letter-spacing: -0.016em;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.preview__meta {
+  display: block;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
+.preview__ramp {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+}
+
+.preview__ramp-seg {
+  flex-basis: 0;
+  min-width: 3px;
+  border-radius: var(--r-full);
+  background: var(--tone);
+  opacity: 0.3;
+  transition: opacity var(--dur) var(--ease), flex-grow var(--dur) var(--ease);
+}
+
+.preview__ramp-seg[data-active='true'] { opacity: 1; }

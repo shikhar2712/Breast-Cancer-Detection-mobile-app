@@ -1,0 +1,114 @@
+.result__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5) var(--sp-5);
+  margin: 0 calc(-1 * var(--sp-5));
+  background:
+    radial-gradient(130% 90% at 50% 0%, var(--tone-soft) 0%, transparent 66%),
+    linear-gradient(var(--surface), var(--surface-2));
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.result__stamp {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.result__for {
+  margin-top: var(--sp-1);
+  font-size: 0.72rem;
+  font-weight: 620;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.result__title {
+  font-size: 1.2rem;
+  font-weight: 660;
+  letter-spacing: -0.024em;
+  line-height: 1.26;
+  max-width: 26ch;
+}
+
+.result__for + .result__title { margin-top: -4px; }
+
+.result__hero > .result__title:first-of-type { margin-top: var(--sp-1); }
+
+.result__summary {
+  max-width: 34ch;
+  font-size: 0.82rem;
+  line-height: 1.58;
+  color: var(--ink-2);
+}
+
+.result__flag {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--tone) 28%, var(--border));
+  text-align: left;
+}
+
+.result__flag > svg { flex: 0 0 auto; color: var(--tone-text); margin-top: 1px; }
+
+.result__flag span {
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.result__flag strong { color: var(--ink); font-weight: 620; }
+
+.result__reading {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  flex: 0 0 auto;
+  font-size: 0.86rem;
+  font-weight: 620;
+  color: var(--ink);
+}
+
+.result__unit {
+  font-size: 0.66rem;
+  font-weight: 480;
+  color: var(--ink-3);
+}
+
+.guidance {
+  background: var(--tone-soft);
+  border-color: color-mix(in srgb, var(--tone) 24%, transparent);
+  box-shadow: none;
+}
+
+.guidance .card__icon {
+  background: color-mix(in srgb, var(--tone) 16%, transparent);
+  color: var(--tone-text);
+}
+
+.guidance__text {
+  font-size: 0.83rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.result__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+}
+
+.result__actions .btn { width: 100%; }
+
+.result__disclaimer { text-align: center; }

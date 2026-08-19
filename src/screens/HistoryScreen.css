@@ -1,0 +1,105 @@
+.hrec {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.hrec__main {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: var(--sp-3) var(--sp-2) var(--sp-3) 0;
+  text-align: left;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.hrec__main:hover { background: var(--surface-2); }
+.hrec__main:active { background: var(--surface-3); }
+
+.hrec__bar {
+  flex: 0 0 auto;
+  align-self: stretch;
+  width: 3.5px;
+  margin-right: var(--sp-3);
+  border-radius: 0 3px 3px 0;
+  background: var(--tone);
+}
+
+.hrec__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.hrec__top {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.hrec__when {
+  font-size: 0.7rem;
+  font-weight: 520;
+  color: var(--ink-3);
+}
+
+.hrec__title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hrec__stats {
+  font-size: 0.71rem;
+  line-height: 1.4;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hrec__chev { flex: 0 0 auto; color: var(--ink-3); }
+
+.hrec__delete {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 44px;
+  color: var(--ink-3);
+  border-left: 1px solid var(--border);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.hrec__delete:hover { background: var(--danger-soft); color: var(--danger); }
+
+/* --- Clear confirmation -------------------------------------------------- */
+
+.clear {
+  background: var(--tone-soft);
+  border-color: color-mix(in srgb, var(--tone) 28%, transparent);
+  box-shadow: none;
+}
+
+.clear__text {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--ink);
+  margin-bottom: var(--sp-3);
+}
+
+.clear__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+}
+
+.clear__actions .btn { width: 100%; }

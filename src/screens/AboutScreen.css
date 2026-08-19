@@ -1,0 +1,181 @@
+.setting__label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 580;
+  color: var(--ink);
+}
+
+.setting__hint {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--ink-3);
+  margin-top: 1px;
+}
+
+/* --- Abstract ------------------------------------------------------------ */
+
+.abstract h4 {
+  font-size: 0.72rem;
+  font-weight: 660;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 3px;
+}
+
+.abstract p {
+  font-size: 0.81rem;
+  line-height: 1.62;
+  color: var(--ink-2);
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* --- Markers ------------------------------------------------------------- */
+
+.marker {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: var(--sp-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.marker__head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+}
+
+.marker__name {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.88rem;
+  font-weight: 620;
+}
+
+.marker__full {
+  font-size: 0.71rem;
+  font-weight: 480;
+  color: var(--ink-3);
+  letter-spacing: 0;
+}
+
+.marker__about {
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.marker__leverage {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.marker__leverage-track {
+  flex: 1 1 auto;
+  height: 5px;
+  border-radius: var(--r-full);
+  background: var(--surface-inset);
+  overflow: hidden;
+}
+
+.marker__leverage-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-full);
+  background: linear-gradient(90deg, var(--brand), var(--accent));
+}
+
+.marker__leverage-value {
+  flex: 0 0 auto;
+  font-size: 0.68rem;
+  font-weight: 580;
+  color: var(--ink-3);
+}
+
+.marker__footnote {
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+/* --- Grade list ---------------------------------------------------------- */
+
+.gradeitem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.gradeitem__dot {
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  margin-top: 5px;
+  border-radius: var(--r-full);
+  background: var(--tone);
+  box-shadow: 0 0 0 3px var(--tone-soft);
+}
+
+.gradeitem__title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gradeitem__body {
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--ink-3);
+  margin-top: 1px;
+}
+
+/* --- Privacy ------------------------------------------------------------- */
+
+.privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  font-size: 0.79rem;
+  line-height: 1.52;
+  color: var(--ink-2);
+}
+
+.privacy > svg { flex: 0 0 auto; color: var(--tone-clear-text); margin-top: 3px; }
+
+/* --- Citation ------------------------------------------------------------ */
+
+.citation { padding: 0 var(--sp-4) var(--sp-4); }
+
+.citation__text {
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+/* --- Colophon ------------------------------------------------------------ */
+
+.colophon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--sp-4) 0 var(--sp-2);
+  text-align: center;
+}
+
+.colophon__title {
+  font-size: 0.84rem;
+  font-weight: 640;
+  letter-spacing: -0.014em;
+  color: var(--ink-2);
+}
