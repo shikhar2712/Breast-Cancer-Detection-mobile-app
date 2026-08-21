@@ -1,12 +1,7 @@
-import { motion, useReducedMotion } from 'framer-motion'
-import { useMemo } from 'react'
-
 import { BiomarkerField } from '../components/BiomarkerField'
-import { Icon } from '../components/Icon'
 import { Button, Card, CardHeader, Field } from '../components/ui'
-import { percent } from '../lib/format'
-import { BIOMARKERS, GRADES, gradeInfo } from '../model/clinical'
-import { predict, type BiomarkerInput } from '../model/inference'
+import { BIOMARKERS } from '../model/clinical'
+import type { BiomarkerInput } from '../model/inference'
 import './AssessScreen.css'
 
 /** Log-warp the biomarker tracks; age is narrow enough to stay linear. */
@@ -37,20 +32,13 @@ export function AssessScreen({
   onSubmit: () => void
   onReset: () => void
 }) {
-  const reduceMotion = useReducedMotion()
-
-  // Inference is four dot products, so this can run on every slider frame and
-  // the preview stays live rather than waiting for a submit.
-  const preview = useMemo(() => predict(input), [input])
-  const grade = gradeInfo(preview.label)
-
   return (
     <div className="screen assess">
       <header className="assess__intro">
         <h1>New assessment</h1>
         <p className="lede">
-          The prediction updates as you go. Each slider’s coloured strip shows the
-          grade the model returns across that marker’s full range.
+          Enter values from the patient’s report. Each slider’s coloured strip shows
+          the grade the model returns across that marker’s full range.
         </p>
       </header>
 
@@ -80,48 +68,6 @@ export function AssessScreen({
         </div>
       </Card>
 
-      <motion.div
-        className="preview"
-        data-tone={grade.tone}
-        initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      >
-        <div className="preview__head">
-          <span className="preview__eyebrow">Live preview</span>
-          <span className="preview__spark">
-            <Icon name="sparkle" size={12} />
-            updating
-          </span>
-        </div>
-
-        <div className="preview__body">
-          <span className="preview__dot" aria-hidden="true" />
-          <div className="grow">
-            <span className="preview__grade">{grade.title}</span>
-            <span className="preview__meta tnum">
-              {percent(preview.confidence)} confidence · next most likely{' '}
-              {gradeInfo(preview.runnerUp.label).short} at{' '}
-              {percent(preview.runnerUp.probability)}
-            </span>
-          </div>
-        </div>
-
-        <div className="preview__ramp" aria-hidden="true">
-          {/* Probabilities are aligned with CLASS_LABELS, so index into GRADES
-              positionally rather than assuming index === class label. */}
-          {preview.probabilities.map((probability, index) => (
-            <span
-              key={GRADES[index].label}
-              className="preview__ramp-seg"
-              data-tone={GRADES[index].tone}
-              data-active={GRADES[index].label === preview.label}
-              style={{ flexGrow: Math.max(probability, 0.004) }}
-            />
-          ))}
-        </div>
-      </motion.div>
-
       <Card>
         <CardHeader
           title="Biomarker panel"
@@ -147,9 +93,8 @@ export function AssessScreen({
         </div>
       </Card>
 
-
       <Button variant="primary" size="lg" block iconAfter="chevron-right" onClick={onSubmit}>
-        Analyse & save
+        Analyse &amp; save
       </Button>
 
       <p className="meta assess__note">
