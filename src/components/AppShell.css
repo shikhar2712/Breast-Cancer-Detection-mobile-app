@@ -110,11 +110,31 @@
   color: var(--ink);
 }
 
-.appbar__sub {
-  font-size: 0.67rem;
-  font-weight: 520;
-  letter-spacing: 0.005em;
-  color: var(--ink-3);
+/* --- Institutional mark -------------------------------------------------- */
+
+.appbar__institution {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  /* A light plate under navy artwork: without it the logo vanishes against the
+     dark theme. Barely reads against the light theme's own near-white bar, so
+     one treatment serves both. */
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--border-strong) 55%, transparent);
+}
+
+.appbar__institution-img {
+  display: block;
+  /* Height-driven so the lockup's own aspect ratio decides the width. The bar
+     gives ~40px of usable height; 30px is as large as the plate can go while
+     keeping its padding. */
+  height: 30px;
+  width: auto;
+  /* Never let an unexpectedly wide asset squeeze the wordmark off the bar. */
+  max-width: 132px;
+  object-fit: contain;
 }
 
 .appbar__title {
@@ -124,13 +144,6 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.appbar__action {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-1);
-  flex: 0 0 auto;
 }
 
 /* --- Tab bar ------------------------------------------------------------- */
