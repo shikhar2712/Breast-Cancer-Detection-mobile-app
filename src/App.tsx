@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppBar, TabBar } from './components/AppShell'
 import { DisclaimerGate } from './components/DisclaimerGate'
 import { Toast } from './components/Toast'
-import { Button } from './components/ui'
 import { haptic } from './lib/haptics'
 import { useRouter, type Route } from './lib/router'
 import {
@@ -118,25 +117,13 @@ export default function App() {
 
   return (
     <div className="app">
+      {/* The app bar carries the institutional mark, so it needs the trailing
+          slot; appearance is set from the About screen's Appearance control,
+          which offers the three states directly rather than cycling them. */}
       <AppBar
         title={TITLES[route]}
         scrolled={scrolled}
         onBack={route === 'result' ? back : undefined}
-        action={
-          route === 'result' ? null : (
-            <Button
-              variant="ghost"
-              icon={prefs.theme === 'dark' ? 'moon' : prefs.theme === 'light' ? 'sun' : 'monitor'}
-              aria-label="Cycle appearance"
-              onClick={() => {
-                const order = ['system', 'light', 'dark'] as const
-                const next = order[(order.indexOf(prefs.theme) + 1) % order.length]
-                update({ theme: next })
-                notify(`Appearance: ${next}`)
-              }}
-            />
-          )
-        }
       />
 
       <div
