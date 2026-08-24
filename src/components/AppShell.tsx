@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 
 import { haptic } from '../lib/haptics'
 import type { Route } from '../lib/router'
@@ -6,17 +6,51 @@ import { Icon, type IconName } from './Icon'
 import { Logo } from './Logo'
 import './AppShell.css'
 
+/* --- Institutional mark -------------------------------------------------- */
+
+/** Served from `public/`, resolved against BASE_URL so it also works from the
+ *  GitHub Pages sub-path and from a Capacitor WebView. */
+const AMITY_LOGO_SRC = `${import.meta.env.BASE_URL}amity-logo.png`
+
+/**
+ * The Amity Centre for Artificial Intelligence lockup, shown in the app bar and
+ * therefore on every screen.
+ *
+ * Two things this has to survive:
+ *
+ * - The artwork is navy type on a transparent ground, so it disappears against
+ *   the dark theme. It is set on a permanent light plate rather than filtered —
+ *   inverting an institutional logo misrepresents it.
+ * - If the asset is absent the browser would draw a broken-image glyph in the
+ *   header of every screen, so a failed load renders nothing at all.
+ */
+function InstitutionLogo() {
+  const [failed, setFailed] = useState(false)
+
+  if (failed) return null
+
+  return (
+    <span className="appbar__institution">
+      <img
+        src={AMITY_LOGO_SRC}
+        alt="Amity Centre for Artificial Intelligence"
+        className="appbar__institution-img"
+        decoding="async"
+        onError={() => setFailed(true)}
+      />
+    </span>
+  )
+}
+
 /* --- App bar ------------------------------------------------------------- */
 
 export function AppBar({
   title,
   onBack,
-  action,
   scrolled,
 }: {
   title?: string
   onBack?: () => void
-  action?: ReactNode
   /** Adds a hairline + blur once content has scrolled beneath the bar. */
   scrolled?: boolean
 }) {
@@ -44,14 +78,11 @@ export function AppBar({
         {title ? (
           <h1 className="appbar__title">{title}</h1>
         ) : (
-          <>
-            <span className="appbar__wordmark">BreastCare AI</span>
-            <span className="appbar__sub">ACAI · Amity University</span>
-          </>
+          <span className="appbar__wordmark">BreastCare AI</span>
         )}
       </div>
 
-      <div className="appbar__action">{action}</div>
+      <InstitutionLogo />
     </header>
   )
 }
