@@ -22,7 +22,7 @@ I through IV.
 | Screen | What it's for |
 | --- | --- |
 | **Home** | What the system does, the four-step workflow, and a jump back into the most recent assessment. |
-| **Assess** | The biomarker panel, with a live prediction that updates as you drag. |
+| **Assess** | The biomarker panel, with a sensitivity strip under each slider showing which grade the model returns across that marker's full range. |
 | **Result** | Grade, confidence, the full probability distribution, a per-input breakdown of *why*, and specialist referral links. |
 | **History** | Every saved assessment, with a grade-over-time trend. Stored locally; clearable in one tap. |
 | **About** | Model architecture, the study abstract, what each marker is, privacy, citation, and settings. |
@@ -128,6 +128,29 @@ study, so its Grade IV class has no direct Nottingham equivalent. The app says s
 on the About screen rather than quietly implying otherwise.
 
 ---
+
+## Institutional branding
+
+The app bar carries the Amity Centre for Artificial Intelligence lockup, so it
+appears on every screen. The artwork is **not** vendored in this repository —
+drop it in yourself at:
+
+```
+public/amity-logo.png
+```
+
+Notes on the asset:
+
+- **SVG is preferred** (`public/amity-logo.png` can be swapped for `.svg` by
+  editing `AMITY_LOGO_SRC` in `src/components/AppShell.tsx`); a transparent PNG
+  at 2x or larger is fine otherwise.
+- It renders **height-driven at 30px**, so the lockup's own aspect ratio decides
+  its width. A horizontal lockup around 3:1 fits the bar comfortably.
+- It sits on a permanent **white plate**. The official artwork is navy type on a
+  transparent ground, which would vanish against the dark theme; the plate keeps
+  it legible in both themes without recolouring or inverting the logo.
+- If the file is missing, the app bar simply omits it — no broken-image glyph.
+  This is why the app still builds and runs without the asset present.
 
 ## Privacy
 
