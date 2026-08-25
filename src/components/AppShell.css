@@ -123,16 +123,31 @@
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  height: 42px;
+  height: 46px;
   padding: 0 var(--sp-4);
-  background: #ffffff;
+  /* Inherits the app's own ground. A full-width white strip left a wide blank
+     margin either side of a mark that spans only a quarter of the screen. */
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
+}
+
+/* A backing only where the theme needs one: transparent in light, where the
+   navy artwork already reads on the app's ground; a light plate in dark, sized
+   to the logo rather than the full width of the band. */
+.brandband__plate {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: var(--institution-plate);
+  box-shadow: 0 0 0 1px var(--institution-plate-ring);
 }
 
 .brandband__logo {
   display: block;
   /* Height-driven so the lockup's own aspect ratio sets the width. */
-  height: 27px;
+  height: 28px;
   width: auto;
   max-width: 100%;
   object-fit: contain;

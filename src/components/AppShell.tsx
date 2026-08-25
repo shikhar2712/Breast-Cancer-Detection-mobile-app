@@ -21,9 +21,11 @@ const AMITY_LOGO_SRC = `${import.meta.env.BASE_URL}amity-logo.png`
  * wordmark it needs a plate of its own and reads as a sticker. A full-width
  * band separates the two hierarchies instead of making them compete.
  *
- * The band stays light in both themes because the artwork is navy on a
- * transparent ground. Recolouring or inverting an institutional logo
- * misrepresents it, so the ground adapts to the logo rather than the reverse.
+ * The artwork is navy on a transparent ground, so it needs a light surface
+ * behind it to survive the dark theme — recolouring or inverting an
+ * institutional logo misrepresents it. That surface is a plate sized to the
+ * logo, not the full width of the band: a full-width white strip leaves a wide
+ * blank margin either side of a mark that is only ~a quarter of the screen.
  *
  * A missing asset collapses the band entirely rather than leaving an empty
  * strip or a broken-image glyph on every screen.
@@ -35,13 +37,15 @@ function InstitutionBand() {
 
   return (
     <div className="brandband">
-      <img
-        src={AMITY_LOGO_SRC}
-        alt="Amity Centre for Artificial Intelligence"
-        className="brandband__logo"
-        decoding="async"
-        onError={() => setFailed(true)}
-      />
+      <span className="brandband__plate">
+        <img
+          src={AMITY_LOGO_SRC}
+          alt="Amity Centre for Artificial Intelligence"
+          className="brandband__logo"
+          decoding="async"
+          onError={() => setFailed(true)}
+        />
+      </span>
     </div>
   )
 }

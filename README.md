@@ -148,9 +148,12 @@ Notes on the asset:
   PNG is 400x105 with a transparent ground.
 - It renders **height-driven at 27px**, so the lockup's own aspect ratio sets its
   width. Source height should be at least ~90px to stay crisp at 3x density.
-- The band stays **light in both themes**. The artwork is navy on a transparent
-  ground; recolouring or inverting an institutional logo misrepresents it, so the
-  ground adapts to the logo rather than the reverse.
+- The artwork is navy on a transparent ground, so it needs a light surface
+  behind it in the dark theme — recolouring or inverting an institutional logo
+  misrepresents it. That surface is the `--institution-plate` token: transparent
+  in light, where navy already reads on the app's own ground, and white in dark.
+  It is sized to the logo, never full width; a full-width white strip left a wide
+  blank margin either side of a mark spanning only a quarter of the screen.
 - The app bar above it owns the `env(safe-area-inset-top)` padding, so the band
   needs none of its own.
 - The home and result heroes cancel the screen's top padding with a negative
