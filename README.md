@@ -131,26 +131,29 @@ on the About screen rather than quietly implying otherwise.
 
 ## Institutional branding
 
-The app bar carries the Amity Centre for Artificial Intelligence lockup, so it
-appears on every screen. The artwork is **not** vendored in this repository —
-drop it in yourself at:
+A full-width band above the app bar carries the Amity Centre for Artificial
+Intelligence lockup, so it appears at the top of every screen. The artwork lives
+at `public/amity-logo.png`.
 
-```
-public/amity-logo.png
-```
+Why a band rather than a corner of the app bar: the lockup is a three-line mark
+at roughly 4:1. Squeezed in beside the wordmark it needs a plate of its own and
+reads as a sticker; given its own strip, the institution's identity sits above
+the product's instead of competing with it.
 
 Notes on the asset:
 
-- **SVG is preferred** (`public/amity-logo.png` can be swapped for `.svg` by
-  editing `AMITY_LOGO_SRC` in `src/components/AppShell.tsx`); a transparent PNG
-  at 2x or larger is fine otherwise.
-- It renders **height-driven at 30px**, so the lockup's own aspect ratio decides
-  its width. A horizontal lockup around 3:1 fits the bar comfortably.
-- It sits on a permanent **white plate**. The official artwork is navy type on a
-  transparent ground, which would vanish against the dark theme; the plate keeps
-  it legible in both themes without recolouring or inverting the logo.
-- If the file is missing, the app bar simply omits it — no broken-image glyph.
-  This is why the app still builds and runs without the asset present.
+- Swap in a different file by editing `AMITY_LOGO_SRC` in
+  `src/components/AppShell.tsx`. **SVG is preferred** if available; the current
+  PNG is 400x105 with a transparent ground.
+- It renders **height-driven at 27px**, so the lockup's own aspect ratio sets its
+  width. Source height should be at least ~90px to stay crisp at 3x density.
+- The band stays **light in both themes**. The artwork is navy on a transparent
+  ground; recolouring or inverting an institutional logo misrepresents it, so the
+  ground adapts to the logo rather than the reverse.
+- The band's height grows by `env(safe-area-inset-top)` so the mark clears the
+  notch on modern handsets.
+- If the file is missing, the band collapses entirely — no empty strip and no
+  broken-image glyph. This is why the app still builds and runs without it.
 
 ## Privacy
 
