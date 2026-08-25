@@ -131,14 +131,15 @@ on the About screen rather than quietly implying otherwise.
 
 ## Institutional branding
 
-A full-width band above the app bar carries the Amity Centre for Artificial
-Intelligence lockup, so it appears at the top of every screen. The artwork lives
-at `public/amity-logo.png`.
+A full-width band directly beneath the app bar carries the Amity Centre for
+Artificial Intelligence lockup, so the product's own header leads and the
+institution backs it, on every screen. The artwork lives at
+`public/amity-logo.png`.
 
 Why a band rather than a corner of the app bar: the lockup is a three-line mark
 at roughly 4:1. Squeezed in beside the wordmark it needs a plate of its own and
-reads as a sticker; given its own strip, the institution's identity sits above
-the product's instead of competing with it.
+reads as a sticker; given its own strip, the two identities each get room
+instead of competing.
 
 Notes on the asset:
 
@@ -150,8 +151,10 @@ Notes on the asset:
 - The band stays **light in both themes**. The artwork is navy on a transparent
   ground; recolouring or inverting an institutional logo misrepresents it, so the
   ground adapts to the logo rather than the reverse.
-- The band's height grows by `env(safe-area-inset-top)` so the mark clears the
-  notch on modern handsets.
+- The app bar above it owns the `env(safe-area-inset-top)` padding, so the band
+  needs none of its own.
+- The home and result heroes cancel the screen's top padding with a negative
+  margin, so their light grounds meet the band without a grey seam between them.
 - If the file is missing, the band collapses entirely — no empty strip and no
   broken-image glyph. This is why the app still builds and runs without it.
 

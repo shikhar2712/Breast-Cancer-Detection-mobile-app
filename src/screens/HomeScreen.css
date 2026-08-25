@@ -5,7 +5,10 @@
   flex-direction: column;
   gap: var(--sp-4);
   padding: var(--sp-4) var(--sp-5) var(--sp-5);
-  margin: 0 calc(-1 * var(--sp-5));
+  /* Negative top margin cancels .screen's top padding so the hero meets the
+     institutional band above it instead of leaving a grey seam between two
+     light surfaces. */
+  margin: calc(-1 * var(--sp-5)) calc(-1 * var(--sp-5)) 0;
   background:
     radial-gradient(140% 100% at 0% 0%, var(--brand-soft) 0%, transparent 62%),
     linear-gradient(var(--surface), var(--surface-2));

@@ -112,10 +112,12 @@
 
 /* --- Institutional band --------------------------------------------------- */
 
-/* Sits above the app bar, so the institution reads above the product rather
-   than beside it. Stays light in both themes: the artwork is navy on a
-   transparent ground, and recolouring an institutional logo misrepresents it,
-   so the ground adapts to the logo instead. */
+/* Sits directly beneath the app bar, so the product leads and the institution
+   backs it. Stays light in both themes: the artwork is navy on a transparent
+   ground, and recolouring an institutional logo misrepresents it, so the ground
+   adapts to the logo instead.
+
+   No safe-area padding here — the app bar above it already clears the notch. */
 .brandband {
   display: flex;
   align-items: center;
@@ -123,9 +125,6 @@
   flex: 0 0 auto;
   height: 42px;
   padding: 0 var(--sp-4);
-  padding-top: env(safe-area-inset-top);
-  /* Height grows by the inset on notched displays so the logo clears the notch. */
-  box-sizing: content-box;
   background: #ffffff;
   border-bottom: 1px solid var(--border);
 }

@@ -13,21 +13,20 @@ import './AppShell.css'
 const AMITY_LOGO_SRC = `${import.meta.env.BASE_URL}amity-logo.png`
 
 /**
- * A dedicated institutional band above the app bar, carrying the Amity Centre
- * for Artificial Intelligence lockup on every screen.
+ * A dedicated institutional band directly beneath the app bar, carrying the
+ * Amity Centre for Artificial Intelligence lockup on every screen.
  *
  * Given its own strip rather than tucked into the app bar's trailing corner:
  * the lockup is a three-line mark at roughly 4:1, so squeezed beside the
  * wordmark it needs a plate of its own and reads as a sticker. A full-width
- * band is the conventional way an institution's identity sits above a product's
- * — it separates the two hierarchies instead of making them compete.
+ * band separates the two hierarchies instead of making them compete.
  *
  * The band stays light in both themes because the artwork is navy on a
  * transparent ground. Recolouring or inverting an institutional logo
  * misrepresents it, so the ground adapts to the logo rather than the reverse.
  *
  * A missing asset collapses the band entirely rather than leaving an empty
- * strip or a broken-image glyph at the top of every screen.
+ * strip or a broken-image glyph on every screen.
  */
 function InstitutionBand() {
   const [failed, setFailed] = useState(false)
