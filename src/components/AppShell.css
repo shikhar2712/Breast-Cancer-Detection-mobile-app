@@ -110,30 +110,32 @@
   color: var(--ink);
 }
 
-/* --- Institutional mark -------------------------------------------------- */
+/* --- Institutional band --------------------------------------------------- */
 
-.appbar__institution {
+/* Sits above the app bar, so the institution reads above the product rather
+   than beside it. Stays light in both themes: the artwork is navy on a
+   transparent ground, and recolouring an institutional logo misrepresents it,
+   so the ground adapts to the logo instead. */
+.brandband {
   display: flex;
   align-items: center;
+  justify-content: center;
   flex: 0 0 auto;
-  /* A light plate under navy artwork: without it the logo vanishes against the
-     dark theme. Barely reads against the light theme's own near-white bar, so
-     one treatment serves both. */
-  padding: 3px 6px;
-  border-radius: 5px;
+  height: 42px;
+  padding: 0 var(--sp-4);
+  padding-top: env(safe-area-inset-top);
+  /* Height grows by the inset on notched displays so the logo clears the notch. */
+  box-sizing: content-box;
   background: #ffffff;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--border-strong) 55%, transparent);
+  border-bottom: 1px solid var(--border);
 }
 
-.appbar__institution-img {
+.brandband__logo {
   display: block;
-  /* Height-driven so the lockup's own aspect ratio decides the width. The bar
-     gives ~40px of usable height; 30px is as large as the plate can go while
-     keeping its padding. */
-  height: 30px;
+  /* Height-driven so the lockup's own aspect ratio sets the width. */
+  height: 27px;
   width: auto;
-  /* Never let an unexpectedly wide asset squeeze the wordmark off the bar. */
-  max-width: 132px;
+  max-width: 100%;
   object-fit: contain;
 }
 

@@ -13,34 +13,41 @@ import './AppShell.css'
 const AMITY_LOGO_SRC = `${import.meta.env.BASE_URL}amity-logo.png`
 
 /**
- * The Amity Centre for Artificial Intelligence lockup, shown in the app bar and
- * therefore on every screen.
+ * A dedicated institutional band above the app bar, carrying the Amity Centre
+ * for Artificial Intelligence lockup on every screen.
  *
- * Two things this has to survive:
+ * Given its own strip rather than tucked into the app bar's trailing corner:
+ * the lockup is a three-line mark at roughly 4:1, so squeezed beside the
+ * wordmark it needs a plate of its own and reads as a sticker. A full-width
+ * band is the conventional way an institution's identity sits above a product's
+ * — it separates the two hierarchies instead of making them compete.
  *
- * - The artwork is navy type on a transparent ground, so it disappears against
- *   the dark theme. It is set on a permanent light plate rather than filtered —
- *   inverting an institutional logo misrepresents it.
- * - If the asset is absent the browser would draw a broken-image glyph in the
- *   header of every screen, so a failed load renders nothing at all.
+ * The band stays light in both themes because the artwork is navy on a
+ * transparent ground. Recolouring or inverting an institutional logo
+ * misrepresents it, so the ground adapts to the logo rather than the reverse.
+ *
+ * A missing asset collapses the band entirely rather than leaving an empty
+ * strip or a broken-image glyph at the top of every screen.
  */
-function InstitutionLogo() {
+function InstitutionBand() {
   const [failed, setFailed] = useState(false)
 
   if (failed) return null
 
   return (
-    <span className="appbar__institution">
+    <div className="brandband">
       <img
         src={AMITY_LOGO_SRC}
         alt="Amity Centre for Artificial Intelligence"
-        className="appbar__institution-img"
+        className="brandband__logo"
         decoding="async"
         onError={() => setFailed(true)}
       />
-    </span>
+    </div>
   )
 }
+
+export { InstitutionBand }
 
 /* --- App bar ------------------------------------------------------------- */
 
@@ -81,8 +88,6 @@ export function AppBar({
           <span className="appbar__wordmark">BreastCare AI</span>
         )}
       </div>
-
-      <InstitutionLogo />
     </header>
   )
 }

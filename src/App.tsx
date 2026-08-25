@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-import { AppBar, TabBar } from './components/AppShell'
+import { AppBar, InstitutionBand, TabBar } from './components/AppShell'
 import { DisclaimerGate } from './components/DisclaimerGate'
 import { Toast } from './components/Toast'
 import { haptic } from './lib/haptics'
@@ -117,9 +117,10 @@ export default function App() {
 
   return (
     <div className="app">
-      {/* The app bar carries the institutional mark, so it needs the trailing
-          slot; appearance is set from the About screen's Appearance control,
-          which offers the three states directly rather than cycling them. */}
+      {/* Institutional identity sits above the product's own header, on every
+          screen. Appearance is set from the About screen's Appearance control,
+          which names the three states rather than cycling them blindly. */}
+      <InstitutionBand />
       <AppBar
         title={TITLES[route]}
         scrolled={scrolled}
