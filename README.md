@@ -146,7 +146,7 @@ Notes on the asset:
 - Swap in a different file by editing `AMITY_LOGO_SRC` in
   `src/components/AppShell.tsx`. **SVG is preferred** if available; the current
   PNG is 400x105 with a transparent ground.
-- It renders **height-driven at 27px**, so the lockup's own aspect ratio sets its
+- It renders **height-driven at 28px**, so the lockup's own aspect ratio sets its
   width. Source height should be at least ~90px to stay crisp at 3x density.
 - The artwork is navy on a transparent ground, so it needs a light surface
   behind it in the dark theme — recolouring or inverting an institutional logo
