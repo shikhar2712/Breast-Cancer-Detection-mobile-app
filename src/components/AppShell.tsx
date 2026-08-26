@@ -12,9 +12,13 @@ import './AppShell.css'
  *  GitHub Pages sub-path and from a Capacitor WebView. */
 const AMITY_LOGO_SRC = `${import.meta.env.BASE_URL}amity-logo.png`
 
+/** The centre's app portal, opened when the lockup is tapped. */
+const ACAI_URL = 'https://acai-apps.amity.edu:8501/'
+
 /**
- * A dedicated institutional band directly beneath the app bar, carrying the
- * Amity Centre for Artificial Intelligence lockup on every screen.
+ * A dedicated institutional band above the app bar, carrying the Amity Centre
+ * for Artificial Intelligence lockup on every screen, linked to the centre's
+ * app portal.
  *
  * Given its own strip rather than tucked into the app bar's trailing corner:
  * the lockup is a three-line mark at roughly 4:1, so squeezed beside the
@@ -37,7 +41,16 @@ function InstitutionBand() {
 
   return (
     <div className="brandband">
-      <span className="brandband__plate">
+      <a
+        className="brandband__link"
+        href={ACAI_URL}
+        target="_blank"
+        rel="noreferrer noopener"
+        /* The image's alt text is the link's accessible name; this spells out
+           where it goes, which the mark alone does not say. */
+        aria-label="Amity Centre for Artificial Intelligence — open the centre's app portal"
+        onClick={() => haptic('select')}
+      >
         <img
           src={AMITY_LOGO_SRC}
           alt="Amity Centre for Artificial Intelligence"
@@ -45,7 +58,7 @@ function InstitutionBand() {
           decoding="async"
           onError={() => setFailed(true)}
         />
-      </span>
+      </a>
     </div>
   )
 }

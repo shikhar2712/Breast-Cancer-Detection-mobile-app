@@ -15,6 +15,10 @@
   margin: 0 auto;
   background: var(--bg);
   overflow: hidden;
+  /* Owned here rather than by the first child: the institutional band collapses
+     when its asset is missing, and whatever ends up on top must still clear the
+     notch. */
+  padding-top: env(safe-area-inset-top);
 }
 
 /* On a desktop viewport the app reads as a device rather than a stretched page. */
@@ -60,7 +64,6 @@
   flex: 0 0 auto;
   min-height: var(--header-h);
   padding: var(--sp-2) var(--sp-4);
-  padding-top: max(var(--sp-2), env(safe-area-inset-top));
   background: color-mix(in srgb, var(--bg) 86%, transparent);
   backdrop-filter: saturate(180%) blur(14px);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
@@ -123,7 +126,7 @@
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  height: 46px;
+  height: 50px;
   padding: 0 var(--sp-4);
   /* Inherits the app's own ground. A full-width white strip left a wide blank
      margin either side of a mark that spans only a quarter of the screen. */
@@ -131,18 +134,25 @@
   border-bottom: 1px solid var(--border);
 }
 
-/* A backing only where the theme needs one: transparent in light, where the
-   navy artwork already reads on the app's ground; a light plate in dark, sized
-   to the logo rather than the full width of the band. */
-.brandband__plate {
+/* The link is itself the plate. Its padding takes the tap target to 44px tall
+   without enlarging the mark.
+
+   The backing appears only where the theme needs one: transparent in light,
+   where the navy artwork already reads on the app's ground; a light plate in
+   dark. Sized to the logo, never the full width of the band. */
+.brandband__link {
   display: flex;
   align-items: center;
   max-width: 100%;
-  padding: 4px 10px;
-  border-radius: 7px;
+  padding: 8px 12px;
+  border-radius: 8px;
   background: var(--institution-plate);
   box-shadow: 0 0 0 1px var(--institution-plate-ring);
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
+
+.brandband__link:hover { opacity: 0.85; }
+.brandband__link:active { transform: scale(0.97); }
 
 .brandband__logo {
   display: block;

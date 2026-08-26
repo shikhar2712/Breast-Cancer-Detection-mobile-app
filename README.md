@@ -131,9 +131,9 @@ on the About screen rather than quietly implying otherwise.
 
 ## Institutional branding
 
-A full-width band directly beneath the app bar carries the Amity Centre for
-Artificial Intelligence lockup, so the product's own header leads and the
-institution backs it, on every screen. The artwork lives at
+A band above the app bar carries the Amity Centre for Artificial Intelligence
+lockup on every screen, linked to the centre's app portal at
+`https://acai-apps.amity.edu:8501/`. The artwork lives at
 `public/amity-logo.png`.
 
 Why a band rather than a corner of the app bar: the lockup is a three-line mark
@@ -154,10 +154,11 @@ Notes on the asset:
   in light, where navy already reads on the app's own ground, and white in dark.
   It is sized to the logo, never full width; a full-width white strip left a wide
   blank margin either side of a mark spanning only a quarter of the screen.
-- The app bar above it owns the `env(safe-area-inset-top)` padding, so the band
-  needs none of its own.
-- The home and result heroes cancel the screen's top padding with a negative
-  margin, so their light grounds meet the band without a grey seam between them.
+- `.app` owns the `env(safe-area-inset-top)` padding rather than the band or the
+  app bar. The band collapses when its asset is missing, so whichever element
+  ends up on top has to clear the notch.
+- The link is the plate: its padding takes the tap target to 44px tall without
+  enlarging the mark. It opens in a new tab with `rel="noreferrer noopener"`.
 - If the file is missing, the band collapses entirely — no empty strip and no
   broken-image glyph. This is why the app still builds and runs without it.
 

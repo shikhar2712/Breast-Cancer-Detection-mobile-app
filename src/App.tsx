@@ -117,16 +117,16 @@ export default function App() {
 
   return (
     <div className="app">
-      {/* The product's own header leads; the institutional mark sits directly
-          beneath it, on every screen. Appearance is set from the About screen's
-          Appearance control, which names the three states rather than cycling
-          them blindly. */}
+      {/* The institutional mark leads, with the product's own header beneath it,
+          on every screen. Appearance is set from the About screen's Appearance
+          control, which names the three states rather than cycling them
+          blindly. */}
+      <InstitutionBand />
       <AppBar
         title={TITLES[route]}
         scrolled={scrolled}
         onBack={route === 'result' ? back : undefined}
       />
-      <InstitutionBand />
 
       <div
         className="app__viewport"
